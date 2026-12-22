@@ -1,0 +1,73 @@
+# appName:
+#   app: react-stagging
+# replicas: 2
+# affinity:
+#   nodeAffinity:
+#     requiredDuringSchedulingIgnoredDuringExecution:
+#       nodeSelectorTerms:
+#         - matchExpressions:
+#             - key: node-type
+#               operator: In
+#               values:
+#                 - worker
+# container:
+#   name: react-cont
+#   image: chanthat/reactjs-devop8-template:latest
+#   port: 300 
+#   env: 
+#     - name: NODE_ENV
+#       value: staging 
+#     # - name: POSTGRES_USER
+#     #   value: postgres-stag
+#     # - name: POSTGRES_PASSWORD
+#     #   value: postgres_123
+#     # - name: POSTGRES_DATABASE
+#     #   value: stag_db
+#   volumeMounts: []
+#   # - name: my-spring-vol 
+#     # mountPath: /app/src/main/resources/images
+#   volumes: []
+#   # - name: my-spring-vol 
+#   #   persistentVolumeClaim: 
+#   #     claimName: spring-nfs-pvc-external
+
+#   service:
+#     type: ClusterIP
+#     port: 80
+
+#   ingress:
+#     enabled: false 
+#     className: nginx
+#     host: staging.thoeurnchanthat.site
+
+
+appName:
+  app: react-staging
+
+replicas: 2
+
+affinity: {}
+
+imagePullSecrets:
+  - name: dockerhub-secret
+
+container:
+  name: react-cont
+  image: chanthat/reactjs-devop8-template:latest
+  port: 3000
+
+  env:
+    - name: NODE_ENV
+      value: staging
+
+  volumeMounts: []
+  volumes: []
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: traefik
+  host: staging.thoeurnchanthat.site

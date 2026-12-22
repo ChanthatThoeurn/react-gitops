@@ -1,0 +1,10 @@
+.env
+.env.*
+*.pem
+*.key
+*.kubeconfig
+*.tgz
+config.json
+secret.yaml
+secrets.yaml
+node_modules/

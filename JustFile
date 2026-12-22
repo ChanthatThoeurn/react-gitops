@@ -1,0 +1,53 @@
+
+default:
+    just --list
+
+render-prod:
+    helm template prod ./custom-chart \
+        -f ./custom-chart/prod-values.yaml
+
+render-stag:
+    helm template stag ./custom-chart \
+        -f ./custom-chart/stag-values.yaml
+
+lint-prod:
+    helm lint ./custom-chart \
+        -f ./custom-chart/prod-values.yaml
+
+lint-stag:
+    helm lint ./custom-chart \
+        -f ./custom-chart/stag-values.yaml
+
+deploy-prod:
+    helm upgrade --install prod ./custom-chart \
+        -f ./custom-chart/prod-values.yaml \
+        -n production --create-namespace
+
+deploy-stag:
+    helm upgrade --install stag ./custom-chart \
+        -f ./custom-chart/stag-values.yaml \
+        -n staging --create-namespace
+
+status-prod:
+    kubectl get pods,deploy,svc,ingress -n production
+
+status-stag:
+    kubectl get pods,deploy,svc,ingress -n staging
+
+test-prod:
+    kubectl port-forward svc/react-production-svc 8086:80 -n production
+
+test-stag:
+    kubectl port-forward svc/react-staging-svc 8085:80 -n staging
+
+history-prod:
+    helm history prod -n production
+
+history-stag:
+    helm history stag -n staging
+
+uninstall-prod:
+    helm uninstall prod -n production
+
+uninstall-stag:
+    helm uninstall stag -n staging
