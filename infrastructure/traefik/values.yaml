@@ -1,12 +1,3 @@
-
-ingressClass:
-  enabled: true
-  isDefaultClass: true
-
-providers:
-  kubernetesIngress:
-    enabled: true
-
 service:
   spec:
     type: NodePort
@@ -17,3 +8,13 @@ ports:
 
   websecure:
     nodePort: 30443
+
+providers:
+  kubernetesIngress:
+    enabled: true
+    publishedService:
+      enabled: false
+
+additionalArguments:
+  - "--providers.kubernetesingress.ingressendpoint.ip=192.168.49.2"
+
